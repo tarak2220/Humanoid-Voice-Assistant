@@ -10,7 +10,7 @@ The system uses a Raspberry Pi 4, USB microphone, PAM8406 audio amplifier, and D
 
 The following diagram illustrates the hardware connections used in the existing prototype.
 
-![Humanoid Voice Assistant Circuit Diagram](Humanoid_Assistant_Circuit_Diagram.png)
+![Humanoid Voice Assistant Circuit Diagram](circuit.png)
 
 ## 10.3 Raspberry Pi 4 Connections
 
