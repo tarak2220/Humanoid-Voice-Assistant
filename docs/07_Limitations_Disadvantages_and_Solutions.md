@@ -1,4 +1,4 @@
-# Chapter 07: Limitations and Disadvantages of the Existing System
+# Chapter 07: Limitations, Disadvantages and Proposed Solutions
 
 ## 7.1 Introduction
 
