@@ -28,11 +28,11 @@ Add photographs of your actual humanoid assistant below.
 
 ### Front View
 
-![Humanoid Assistant Front View](../assets/Humanoid_Front_View.jpg)
+![Humanoid Assistant Front View](Humanoid_Front_View.jpg)
 
 ### Side View
 
-![Humanoid Assistant Side View](../assets/Humanoid_Side_View.jpg)
+![Humanoid Assistant Side View](Humanoid_Side_View.jpg)
 
 **Note:** Replace these image paths with the actual uploaded image filenames. Ensure the images exist in the referenced location.
 
