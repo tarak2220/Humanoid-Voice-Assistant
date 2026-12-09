@@ -128,12 +128,13 @@ The following components are possible future additions or alternatives for impro
 **Description:** The INMP441 is a digital MEMS microphone that uses the I2S interface to transmit captured audio data to a compatible processor. It is a possible alternative to the existing USB microphone.
 
 **Possible Advantages:**
+
 - Digital audio transmission.
 - Direct I2S interface.
 - Compact module.
 - Suitable for embedded audio applications.
 
-**Reference:** [INMP441 Technical Reference](https://www.amazon.in/ROBODUINO-Omnidirectional-Microphone-Precision-Electronics/dp/B0GBZJSSWQ?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=AFNRVQ5JHRILL)
+**Reference:** [INMP441 Microphone Module](https://www.amazon.in/ROBODUINO-Omnidirectional-Microphone-Precision-Electronics/dp/B0GBZJSSWQ)
 
 **Status:** Proposed.
 
@@ -144,12 +145,13 @@ The following components are possible future additions or alternatives for impro
 **Description:** The MAX98357A is a digital Class-D audio amplifier that accepts audio through an I2S interface and drives a compatible speaker. It is a possible alternative to the existing PAM8406 amplifier.
 
 **Possible Advantages:**
+
 - Direct digital audio input through I2S.
 - Compact amplifier module.
 - Suitable for Raspberry Pi audio projects.
 - Can simplify the audio output signal path.
 
-**Reference:** [Adafruit MAX98357A I2S Amplifier Guide](https://www.amazon.in/OceanLabz-Development-Board-Interface-Compatible/dp/B0D5VG962Q?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&smid=A2Z4J71X0ZY9FV&th=1)
+**Reference:** [MAX98357A I2S Amplifier Module](https://www.amazon.in/OceanLabz-Development-Board-Interface-Compatible/dp/B0D5VG962Q)
 
 **Status:** Proposed.
 
@@ -171,6 +173,7 @@ The commonly used Raspberry Pi 4 GPIO signals for I2S include:
 The INMP441 microphone and MAX98357A amplifier can use the I2S interface for digital audio input and output, respectively.
 
 **Important Considerations:**
+
 - Appropriate GPIO connections must be configured.
 - The Raspberry Pi audio interface and software drivers must support the selected modules.
 - The microphone and amplifier require compatible voltage levels and power connections.
@@ -178,6 +181,119 @@ The INMP441 microphone and MAX98357A amplifier can use the I2S interface for dig
 - I2S integration must be tested before replacing the existing audio hardware.
 
 **Status:** Proposed.
+
+### 4.4.4 ESP32-Based Voice Assistant Prototype (Reference Design)
+
+**Purpose:** Alternative embedded voice-assistant architecture.
+
+The following image shows an example of an ESP32-based voice assistant prototype. It is included as a reference for exploring alternative hardware architectures for voice interaction.
+
+**Reference Image:**
+
+![ESP32-Based Voice Assistant Prototype](ESP32_Voice_Assistant_Reference.png)
+
+**Figure 4.1: Example of an ESP32-Based Voice Assistant Prototype**
+
+The visible arrangement includes:
+
+- ESP32 development board.
+- Small display.
+- Speaker.
+- Breadboard.
+- Connecting wires.
+- Additional electronic and audio-related modules.
+- USB connection.
+
+**Possible Applications:**
+
+- Wireless communication using Wi-Fi.
+- Managing compatible audio input and output modules.
+- Displaying assistant status and information.
+- Communicating with cloud-based AI services.
+- Controlling compatible external hardware.
+
+An ESP32-S3 development board with PSRAM may be explored as a possible controller for embedded audio applications. However, the exact ESP32 model and additional module models shown in the reference image have not been confirmed.
+
+**Proposed Use:** To study an alternative embedded voice-assistant architecture and compare it with the existing Raspberry Pi 4 implementation.
+
+**Status:** Reference design only; not currently installed in the Humanoid Voice Assistant.
+
+**Reference:** [Espressif ESP32-S3 Documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/)
+
+**Note:** This image is included only as a reference design. It does not represent the currently implemented Raspberry Pi 4 hardware configuration.
+
+### 4.4.5 LED Indicators
+
+**Purpose:** Visual status feedback.
+
+LED indicators may be added to show the operating status of the voice assistant.
+
+**Possible Functions:**
+
+- Indicating power status.
+- Indicating voice-listening status.
+- Indicating processing status.
+- Indicating errors.
+
+**Status:** Proposed.
+
+### 4.4.6 OLED Display
+
+**Purpose:** Display text and system status.
+
+A small OLED display may be added to provide visual information during voice interaction.
+
+**Possible Functions:**
+
+- Displaying assistant status.
+- Showing listening and processing indicators.
+- Displaying short text responses.
+- Showing Wi-Fi connection status.
+
+**Status:** Proposed.
+
+### 4.4.7 Resistors
+
+**Purpose:** Current limiting for LEDs.
+
+Resistors may be used with LED indicators to limit current and protect the LEDs and connected GPIO pins.
+
+**Status:** Proposed.
+
+### 4.4.8 Sensors
+
+**Purpose:** Environmental interaction.
+
+Additional sensors may be considered for future development.
+
+**Possible Sensors:**
+
+- Ultrasonic distance sensor.
+- Infrared sensor.
+- Temperature sensor.
+
+**Possible Functions:**
+
+- Detecting nearby objects.
+- Measuring distance.
+- Collecting environmental information.
+
+**Status:** Future.
+
+### 4.4.9 Servo Motors
+
+**Purpose:** Physical movement.
+
+Servo motors may be added if the project is extended from a voice assistant into a physically interactive humanoid robot.
+
+**Possible Functions:**
+
+- Head movement.
+- Arm movement.
+- Gesture-based interaction.
+- Other controlled mechanical movements.
+
+**Status:** Future.
 
 ## 4.5 Proposed Hardware Considerations for Gemini Live API
 
@@ -242,8 +358,22 @@ The proposed Gemini Live API upgrade can reuse the existing hardware to support 
 
 The INMP441 I2S microphone and MAX98357A I2S audio amplifier are possible future upgrades for digital audio input and output. These components are not part of the current prototype and must be tested before implementation.
 
+The ESP32-based voice assistant image provides an example of an alternative embedded hardware architecture. It is included for reference and comparison, not as a component of the existing Raspberry Pi 4 prototype.
+
 Additional hardware components are considered as future improvements and are clearly distinguished from the existing implementation.
+
+## 4.8 Reference Links
+
+1. Raspberry Pi 4 Model B: https://www.raspberrypi.com/products/raspberry-pi-4-model-b/specifications/
+2. USB Microphone: https://probots.co.in/mini-usb-plug-and-play-omnidirectional-microphone.html
+3. PAM8406 Audio Amplifier: https://www.amazon.in/DROK-Amplifier-PAM8406-Digital-Channel/dp/B0CQJPPS27?th=1
+4. DFRobot FIT0502 Speaker: https://www.dfrobot.com/product-1506.html
+5. Raspberry Pi Getting Started Guide: https://www.raspberrypi.com/documentation/computers/getting-started.html
+6. PLA Material Guide: https://help.prusa3d.com/materials
+7. INMP441 Microphone Module: https://www.amazon.in/ROBODUINO-Omnidirectional-Microphone-Precision-Electronics/dp/B0GBZJSSWQ
+8. MAX98357A I2S Amplifier Module: https://www.amazon.in/OceanLabz-Development-Board-Interface-Compatible/dp/B0D5VG962Q
+9. ESP32-S3 Documentation: https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/
 
 ---
 
-**Chapter Status:** Existing hardware components, specifications, connections, and reference links documented. Proposed I2S audio hardware and Gemini Live API hardware considerations included.
+**Chapter Status:** Existing hardware components, specifications, connections, and reference links documented. Proposed I2S audio hardware, ESP32 reference design, and Gemini Live API hardware considerations included.
