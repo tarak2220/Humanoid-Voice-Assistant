@@ -1,0 +1,190 @@
+# Chapter 20: Humanoid AI Assistant – New Component Selection Proposal
+
+**Project:** Humanoid AI Assistant  
+**Platform:** Raspberry Pi 4 Model B  
+**Document purpose:** Component selection for mentor review  
+**Status:** Draft – Awaiting mentor approval  
+**Procurement status:** Not purchased
+
+---
+
+## 1. Purpose
+
+This document proposes compact replacement components for the microphone and speaker in the existing Humanoid AI Assistant. It is prepared for mentor review before any purchase or hardware modification.
+
+The design must remain suitable for a small humanoid robot placed on the HOD's desk.
+
+### Scope and constraints
+
+- Replace or improve only the microphone, speaker, and necessary small supporting components.
+- Keep the existing Raspberry Pi 4 Model B.
+- Keep the existing robot frame and major hardware.
+- Keep the 19 MG90S servos and two PCA9685 controller boards.
+- Retain the existing amplifier and power arrangement initially, subject to compatibility testing.
+- Prefer compact components and straightforward Raspberry Pi integration.
+
+## 2. Existing Hardware to Retain
+
+| Component | Existing configuration | Proposed action |
+|---|---|---|
+| Main controller | Raspberry Pi 4 Model B | Retain |
+| Servo motors | 19 × MG90S | Retain |
+| Servo controllers | 2 × PCA9685 | Retain |
+| Audio amplifier | PAM8406, 5 W + 5 W board | Retain initially; verify compatibility |
+| Power supplies | Existing Pi and amplifier supplies | Retain initially |
+| Robot body | Existing 3D-printed structure | Retain |
+| Existing microphone | USB microphone, exact model not recorded | Consider replacement |
+| Existing speaker | DFRobot FIT0502, 3 W, 8 Ω (as recorded in project documentation) | Consider replacement; retain as fallback |
+
+## 3. Proposed Microphone
+
+### Preferred candidate: Seeed Studio reSpeaker Flex XVF3800 Linear-4
+
+**Why it is being considered:** It is a four-microphone array with onboard audio processing intended for voice-interface applications. Compared with a bare I2S MEMS microphone module, it offers a more integrated approach to capturing speech in a room where the robot's speaker may also be active.
+
+**Features to verify for the exact product revision:**
+
+- Four digital MEMS microphones.
+- XMOS XVF3800 audio-processing device.
+- USB and I2S connectivity options, depending on board configuration.
+- Acoustic echo cancellation (AEC).
+- Noise suppression.
+- Automatic gain control (AGC).
+- Voice activity detection (VAD).
+- Beamforming and direction-of-arrival processing.
+
+**Potential advantages:**
+
+- Onboard processing may improve speech capture in the presence of room noise.
+- AEC is relevant because the assistant plays spoken responses through its speaker.
+- USB operation may simplify connection to the Raspberry Pi compared with configuring a raw I2S microphone.
+
+**Checks required before approval or purchase:**
+
+1. Confirm the exact Linear-4 board dimensions and whether it physically fits inside the robot head/body.
+2. Confirm Raspberry Pi OS USB audio support for the exact board revision and firmware.
+3. Confirm the required USB cable/connector and power requirements.
+4. Confirm that the board's microphone openings can remain unobstructed after installation.
+5. Confirm current seller stock, price, shipping and warranty.
+
+**Product reference:** [Seeed Studio reSpeaker XVF3800 documentation](https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/)
+
+## 4. Proposed Speaker
+
+### Candidate: Multicomp Pro MP000290 miniature speaker
+
+| Specification | Listed value – verify with supplier datasheet |
+|---|---:|
+| Model | MP000290 |
+| Dimensions | 30 × 11 × 3 mm |
+| Impedance | 4 Ω |
+| Nominal power | 1.5 W |
+| Maximum power | 2 W |
+| Frequency range | 500 Hz–10 kHz |
+| Sensitivity | 95 dB SPL (confirm test conditions) |
+
+**Why it is being considered:** Its small dimensions may make it easier to fit into the humanoid enclosure than a conventional speaker.
+
+**Compatibility and acoustic checks:**
+
+- The proposed speaker is 4 Ω and rated at 1.5 W nominal. Do not assume it can safely accept the full output of the existing PAM8406 board.
+- Verify the exact amplifier board's supported load and output before connecting the speaker.
+- Begin testing at low volume and increase gradually while checking for distortion and excessive heating.
+- Check whether the small speaker provides sufficient loudness and speech intelligibility in the intended room.
+- If output is inadequate, retain the existing DFRobot speaker or select a different compact speaker after testing.
+
+**Product reference:** [Multicomp Pro MP000290 – element14 India](https://in.element14.com/multicomp-pro/mp000290/speaker-500hz-to-10khz-4ohm-95db/dp/3106921)
+
+## 5. Small Supporting Components
+
+| Component | Purpose | Selection requirement |
+|---|---|---|
+| Short USB cable | Connect microphone array to Raspberry Pi | Correct connector for the selected board; keep cable length minimal |
+| Speaker connector | Connect speaker to amplifier | Match the speaker terminals and amplifier board |
+| Insulated wire | Audio connections | Flexible, suitable gauge and short routing |
+| Microphone mounting bracket | Secure microphone board | Small custom 3D-printed bracket; do not cover microphone ports |
+| Speaker grille | Protect speaker | Lightweight perforated cover |
+| Foam gasket | Reduce vibration and unwanted sound leakage | Thin acoustic foam, positioned without blocking the speaker |
+| Cable clips/ties | Cable management | Small, lightweight parts |
+
+No new amplifier or USB sound card is proposed at this stage. First test the existing amplifier and audio output path.
+
+## 6. Proposed Connection Plan
+
+### Microphone
+
+1. Connect the selected microphone array to the Raspberry Pi using the correct USB cable, if USB audio is supported by the exact board revision.
+2. Confirm that Raspberry Pi OS detects it as an input device.
+3. Record a test sample and check voice clarity, noise handling and echo cancellation.
+4. Integrate the verified input device with the existing assistant software.
+
+### Speaker
+
+1. Verify the PAM8406 board's output/load specifications.
+2. Confirm that the selected speaker's impedance and power rating are compatible.
+3. Connect the speaker using the correct terminals or connector.
+4. Test at low volume first and check for distortion and heating.
+5. Retain the existing separate amplifier supply arrangement unless testing identifies a specific issue.
+
+**Important:** The microphone array is an input device; it does not replace the speaker or automatically provide speaker output. The input and output devices must be configured separately on the Raspberry Pi.
+
+## 7. Software and Validation Plan
+
+After mentor approval and component procurement:
+
+- Check the microphone is detected by Raspberry Pi OS.
+- Identify the capture device using ALSA tools such as `arecord -l` and `arecord -L`.
+- Record and listen to test samples.
+- Check the playback device separately using the existing audio output path.
+- Integrate the selected microphone with the current speech-recognition pipeline.
+- Test wake-word detection and normal conversation.
+- Test voice capture while the robot speaker is playing.
+- Evaluate performance in both quiet and moderately noisy conditions.
+- Adjust microphone placement, speaker position and output volume as needed.
+
+The existing voice-assistant software should be preserved wherever possible. No major software or controller redesign is included in this proposal.
+
+## 8. Alternatives Considered
+
+| Component | Alternative | Reason it is not the preferred first option |
+|---|---|---|
+| Microphone | INMP441 I2S MEMS module | Very small and inexpensive, but requires I2S/audio configuration and does not itself provide a processed microphone array with AEC/noise suppression. |
+| Microphone | reSpeaker Lite | A compact two-microphone option, but the XVF3800 candidate offers a more feature-rich processing platform. Physical fit and cost still need review. |
+| Speaker | Existing DFRobot FIT0502, 3 W, 8 Ω | Keep as a fallback if the miniature 4 Ω speaker is too quiet or unsuitable. |
+| Amplifier | New miniature amplifier | Not proposed unless the existing PAM8406 proves incompatible with the final speaker. |
+
+## 9. Preliminary Cost Estimate
+
+| Component | Indicative amount |
+|---|---:|
+| reSpeaker Flex XVF3800 Linear-4 | ₹7,029 – listing price to be reconfirmed |
+| Multicomp Pro MP000290 | Approximately ₹442 – listing price to be reconfirmed |
+| USB cable, connectors, mounting and acoustic materials | To be confirmed |
+| **Indicative subtotal for the two main components** | **Approximately ₹7,471, excluding supporting items and delivery** |
+
+Prices are indicative only and may change. Confirm stock, taxes, shipping, warranty and exact model/revision with the supplier before ordering.
+
+## 10. Risks and Open Questions for Mentor Review
+
+1. Does the proposed microphone board physically fit within the available robot enclosure?
+2. Is the microphone's price acceptable, or should a lower-cost USB microphone be considered?
+3. Is the proposed miniature speaker sufficiently loud for the intended demonstration environment?
+4. Is the existing PAM8406 board electrically suitable for the selected speaker?
+5. Should the existing speaker be retained if the miniature speaker does not meet the required sound level?
+6. Does the mentor approve the proposed USB microphone integration approach?
+
+## 11. Approval and Procurement Status
+
+This document is a component-selection proposal, not a final wiring or purchase instruction. No component should be purchased until the mentor approves the model, dimensions, compatibility and budget.
+
+| Review item | Status |
+|---|---|
+| Microphone selection | Awaiting mentor review |
+| Speaker selection | Awaiting mentor review |
+| Supporting components | To be finalised after approval |
+| Physical fit check | Pending measurements |
+| Electrical compatibility check | Pending datasheet/board verification |
+| Procurement | Not started |
+
+**Prepared for:** Humanoid AI Assistant hardware upgrade  
+**Review status:** Awaiting mentor approval
